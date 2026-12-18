@@ -3,7 +3,7 @@
 Five conversations, ten work units each, hard 20-minute clocks.
 
 ```js
-import { runWindows } from '../../packages/pipelines/mn/windows.mjs'
+import { runWindows } from '../../packages/pipelines/mn/windows.mjs'  // stable API surface
 
 await runWindows({
   project: process.env.CHATGPT_PROJECT,

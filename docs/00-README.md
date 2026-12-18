@@ -55,10 +55,12 @@ chatgpt-operator/
 │   │   └── src/{preflight,send,wait,artifact,batch,verify}.mjs
 │   └── pipelines/
 │       └── mn/                ← flagship case (kept out of core on purpose)
-│           ├── queue.mjs          git tree → deterministic batches (+ refSha pin)
-│           ├── windows.mjs        hard-clock window pool
-│           ├── gate.mjs           branch + diff coverage + boundary check
-│           └── ledger.mjs         atomic writes, refuse-to-start on corruption
+│           ├── queue.mjs       git tree → deterministic batches (+ pinned SHA)
+│           ├── queue-all.mjs   worktree enumeration (immune to git quoting bugs)
+│           ├── windows.mjs     stable API → spawns the hard-clock runner
+│           ├── gen2.mjs        the runner: per-window deadlines, async gates
+│           ├── gate.mjs        branch + diff coverage + boundary check (CLI)
+│           └── sync.mjs        branch-truth reconciliation against the queue
 ├── examples/
 │   ├── 01-pdf-report/         single turn → verified PDF
 │   ├── 02-batch-windows/      5 windows × 10 topics, rolling

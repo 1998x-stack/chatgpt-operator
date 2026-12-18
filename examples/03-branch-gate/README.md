@@ -2,12 +2,14 @@
 
 The gate is what makes batch work trustworthy: it does not ask the model, it reads the diff.
 
-```js
-import { gateBatch } from '../../packages/pipelines/mn/gate.mjs'
-
-const g = await gateBatch(batch)   // compares main...<branch>
-// g.verdict ∈ DONE | PARTIAL | EMPTY | NOT_STARTED | BOUNDARY_VIOLATION
+```bash
+node ../../packages/pipelines/mn/gate.mjs --batch ch01-001 --queue runs/queue.json
+# prints { batchId, branch, expected, changed, covered, missing, unexpected,
+#          forbiddenChanges, verdict, gatePass }  and exits 0 only when DONE
 ```
+
+The gate reads `git diff --name-only main...<branch>` in a local clone and fails closed: anything it
+cannot verify is `NOT_STARTED`, never `DONE`.
 
 | Verdict | Meaning | Action |
 |---|---|---|
