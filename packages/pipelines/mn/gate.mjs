@@ -12,7 +12,7 @@ const queue = JSON.parse(fs.readFileSync(queuePath, 'utf8'))
 const batchId = flag('batch', queue.batches[0].batchId)
 const batch = queue.batches.find((b) => b.batchId === batchId)
 if (!batch) { console.log('批次不存在: ' + batchId); process.exit(2) }
-const repo = flag('repo', queue.repo || '/Users/x/Desktop/codes/math-notes')
+const repo = flag('repo', queue.repo || process.env.NOTES_REPO || 'notes-repo')
 const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
 
 const r = { batchId, branch: batch.branch, expected: batch.expected.length }

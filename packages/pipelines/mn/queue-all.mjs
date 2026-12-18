@@ -4,7 +4,7 @@ import path from 'node:path'
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
 const argv = process.argv.slice(2)
 const flag = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d }
-const repo = flag('repo', '/Users/x/Desktop/codes/math-notes')
+const repo = flag('repo', process.env.NOTES_REPO || 'notes-repo')
 const size = Number(flag('size', 10))
 const out = path.resolve(root, flag('out', 'runs/mn-queue-all.json'))
 const notesDir = path.join(repo, 'notes')
