@@ -18,8 +18,9 @@ Statuses: **confirmed**, **corrected**, **refuted**, **unverified**.
 | Polling does not consume quota | refuted | 4 s polling → 429 within 10 min |
 
 ```bash
-node scripts/check-claims.mjs   # assert each claim against the tree
-node scripts/self-test.mjs      # includes gates that MUST fail
+node scripts/check-claims.mjs   # 29 assertions: documentation vs tree
+node scripts/check-links.mjs    # every referenced file must exist
+node scripts/self-test.mjs      # runs both, plus a gate that MUST reject a 2-page PDF
 ```
 
 A claim that cannot be asserted in code stays **unverified** until someone measures it.
