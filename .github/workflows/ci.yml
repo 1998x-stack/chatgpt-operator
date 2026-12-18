@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax — every module parses
+        run: |
+          fail=0
+          for f in $(find packages scripts tools -name '*.mjs'); do
+            node --check "$f" || { echo "::error file=$f::syntax error"; fail=1; }
+          done
+          exit $fail
+
+      - name: Claims — documentation matches the tree
+        run: node scripts/check-claims.mjs
+
+      - name: Honesty — the ledger keeps its unverified/refuted marks
+        run: |
+          grep -q 'unverified' docs/08-verification.md || { echo '::error::docs/08-verification.md lost its unverified claim'; exit 1; }
+          grep -q 'refuted'    docs/08-verification.md || { echo '::error::docs/08-verification.md lost its refutations'; exit 1; }
+          grep -q 'What went wrong' docs/06-case-study.md || { echo '::error::case study must keep its failure section'; exit 1; }
+
+      - name: Safety — no credentials or personal paths in tracked files
+        run: |
+          if git grep -nE 'eyJ[A-Za-z0-9_-]{10,}|/Users/[a-z]|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' -- ':!package.json' ':!*.lock'; then
+            echo '::error::possible credential, email or absolute user path committed'
+            exit 1
+          fi
