@@ -12,6 +12,8 @@
  },
  "description": "Drive a logged-in ChatGPT web session: control plane, state oracle, artifact plane.",
  "scripts": {
-  "check-claims": "node scripts/check-claims.mjs"
+  "check-claims": "node scripts/check-claims.mjs",
+  "check-links": "node scripts/check-links.mjs",
+  "check": "node scripts/check-claims.mjs && node scripts/check-links.mjs"
  }
 }

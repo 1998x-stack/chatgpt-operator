@@ -25,6 +25,9 @@ jobs:
       - name: Claims — documentation matches the tree
         run: node scripts/check-claims.mjs
 
+      - name: Links — every referenced file exists
+        run: node scripts/check-links.mjs
+
       - name: Honesty — the ledger keeps its unverified/refuted marks
         run: |
           grep -q 'unverified' docs/08-verification.md || { echo '::error::docs/08-verification.md lost its unverified claim'; exit 1; }
