@@ -1,0 +1,17 @@
+{
+ "name": "chatgpt-operator",
+ "version": "0.1.0",
+ "private": false,
+ "type": "module",
+ "license": "MIT",
+ "bin": {
+  "chatgpt-operator": "packages/cli/bin/cli.mjs"
+ },
+ "engines": {
+  "node": ">=20"
+ },
+ "description": "Drive a logged-in ChatGPT web session: control plane, state oracle, artifact plane.",
+ "scripts": {
+  "check-claims": "node scripts/check-claims.mjs"
+ }
+}

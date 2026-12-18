@@ -1,0 +1,5 @@
+node_modules/
+runs/
+*.pdf
+*.part
+.DS_Store

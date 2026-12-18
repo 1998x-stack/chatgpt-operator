@@ -1,0 +1,12 @@
+import { tabs, jsInTab } from '../../core/src/chrome.mjs'
+const t = await tabs()
+console.log(t.list.filter(x => x.url.includes('chatgpt')).map(x => x.n + ' ' + x.url.slice(0, 80)).join('\n'))
+console.log('active=' + t.active)
+const tab = t.list.find((x) => x.url.includes('chatgpt.com/c/'))
+console.log('probe 1+1 => ' + String(await jsInTab(tab.n, '1+1')).trim())
+console.log('href => ' + String(await jsInTab(tab.n, 'location.href')).trim())
+console.log('slot test => ' + String(await jsInTab(tab.n, "window.__probe_xyz = 1; 'set'")).trim())
+console.log('slot read => ' + String(await jsInTab(tab.n, 'String(window.__probe_xyz)')).trim())
+console.log('async test start => ' + String(await jsInTab(tab.n, "window.__probe_abc = null; (async () => { window.__probe_abc = 42 })(); 'started'")).trim())
+await new Promise(r => setTimeout(r, 1200))
+console.log('async test read => ' + String(await jsInTab(tab.n, 'String(window.__probe_abc)')).trim())
