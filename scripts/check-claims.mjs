@@ -53,6 +53,8 @@ const checks = [
   ['no absolute user paths in docs', !/\/Users\/[a-z]/i.test([readme, agents, channel, oracle, artifact, windows, study, runbook, verify].join('\n'))],
 
   // ── examples exist and are runnable in principle ──
+  ['layout status is disclosed as partially implemented', /Partially implemented/i.test(docs) && /flat modules/i.test(docs)],
+  ['README repeats the same disclosure', /Implementation status/i.test(readme)],
   ['examples present', has('examples/01-pdf-report/README.md') && has('examples/02-batch-windows/README.md') && has('examples/03-branch-gate/README.md')],
 ]
 

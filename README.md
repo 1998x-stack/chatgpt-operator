@@ -50,6 +50,10 @@ examples/            runnable end-to-end recipes
 docs/                architecture, contracts, vocabulary, runbooks
 ```
 
+> **Implementation status:** `cli`, `pipelines`, `examples` and the assertions are in place.
+> `packages/core` is still four flat modules; the `channel/control/oracle/artifact/recovery` split is a
+> refactor in progress — see [docs/00-README.md](docs/00-README.md#status-of-this-layout).
+
 Every layer is replaceable at one seam: `Channel`. The shipped implementation is AppleScript against
 Chrome; adding a CDP or Playwright channel means implementing one interface — see
 [docs/02-channel.md](docs/02-channel.md).

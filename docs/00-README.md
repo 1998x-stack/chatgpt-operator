@@ -11,6 +11,15 @@
 | [07-runbook.md](07-runbook.md) | It broke at 03:00 — what do I do now? | operators |
 | [08-verification.md](08-verification.md) | Which claims in this repo are proven, refuted, or pending? | skeptics |
 
+## Status of this layout
+
+> **Partially implemented — stated honestly.**
+> `packages/cli`, `packages/pipelines`, `examples`, `scripts` and `docs` match the tree below.
+> `packages/core` is currently **four flat modules** (`chrome · operator · artifact · batch`) rather than the
+> `channel/control/oracle/artifact/recovery` split shown here. The split is a refactor in progress: each cut
+> has to be re-verified against a live browser session, so it ships when it can be proven, not before.
+> Treat the tree below as the **target contract**, and `ls packages/core/src` as today's truth.
+
 ## Repository layout
 
 ```
